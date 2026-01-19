@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Solver - Complete Matrix Operations Calculator</title>
+    <link rel="icon" type="image/png" href="calculate_24dp_4D086D_FILL0_wght400_GRAD0_opsz24.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="lang-dropdown">
+        <button class="lang-btn">
+            <img src="language_24dp_4D086D_FILL0_wght400_GRAD0_opsz24.png" alt="Language" class="lang-icon">
+        </button>
+        <div class="lang-menu">
+            <a href="#" data-lang="en">English</a>
+            <a href="#" data-lang="ar">عربي</a>
+        </div>
+    </div>
+
+    <header>
+        <div class="container">
+            <h1 data-i18n="main_title">Matrix Solver</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="operations">
+            <div class="operation-card" onclick="selectOperation('addition')">
+                <h3 data-i18n="matrix_addition">Matrix Addition</h3>
+                <p data-i18n="matrix_addition_desc">Add two matrices of the same dimensions</p>
+            </div>
+            <div class="operation-card" onclick="selectOperation('subtraction')">
+                <h3 data-i18n="matrix_subtraction">Matrix Subtraction</h3>
+                <p data-i18n="matrix_subtraction_desc">Subtract two matrices of the same dimensions</p>
+            </div>
+            <div class="operation-card" onclick="selectOperation('scalar')">
+                <h3 data-i18n="scalar_multiplication">Scalar Multiplication</h3>
+                <p data-i18n="scalar_multiplication_desc">Multiply a matrix by a scalar value</p>
+            </div>
+            <div class="operation-card" onclick="selectOperation('multiplication')">
+                <h3 data-i18n="matrix_multiplication">Matrix Multiplication</h3>
+                <p data-i18n="matrix_multiplication_desc">Multiply two matrices (A × B)</p>
+            </div>
+            <div class="operation-card" onclick="selectOperation('determinant')">
+                <h3 data-i18n="matrix_determinant">Matrix Determinant</h3>
+                <p data-i18n="matrix_determinant_desc">Calculate the determinant of a square matrix</p>
+            </div>
+            <div class="operation-card" onclick="selectOperation('inverse')">
+                <h3 data-i18n="matrix_inverse">Matrix Inverse</h3>
+                <p data-i18n="matrix_inverse_desc">Find the inverse of a square matrix</p>
+            </div>
+            <div class="operation-card" onclick="selectOperation('system')">
+                <h3 data-i18n="linear_system">Linear System Solver</h3>
+                <p data-i18n="linear_system_desc">Solve a system of linear equations</p>
+            </div>
+        </div>
+
+        <div class="matrix-input">
+            <h2 id="operation-title" data-i18n="select_operation">Select an Operation</h2>
+
+            <div id="matrix1-input" class="hidden">
+                <h3 data-i18n="first_matrix">First Matrix</h3>
+                <div class="matrix-size">
+                    <div>
+                        <label for="rows1" data-i18n="rows">Rows:</label>
+                        <input type="number" id="rows1" min="1" max="5" value="2">
+                    </div>
+                    <div>
+                        <label for="cols1" data-i18n="cols">Columns:</label>
+                        <input type="number" id="cols1" min="1" max="5" value="2">
+                    </div>
+                </div>
+                <div class="matrix-container">
+                    <div id="matrix1" class="matrix"></div>
+                </div>
+            </div>
+
+            <div id="matrix2-input" class="hidden">
+                <h3 data-i18n="second_matrix">Second Matrix</h3>
+                <div class="matrix-size">
+                    <div>
+                        <label for="rows2" data-i18n="rows">Rows:</label>
+                        <input type="number" id="rows2" min="1" max="5" value="2">
+                    </div>
+                    <div>
+                        <label for="cols2" data-i18n="cols">Columns:</label>
+                        <input type="number" id="cols2" min="1" max="5" value="2">
+                    </div>
+                </div>
+                <div class="matrix-container">
+                    <div id="matrix2" class="matrix"></div>
+                </div>
+            </div>
+
+            <div id="scalar-input" class="hidden">
+                <h3 data-i18n="scalar_value">Scalar Value</h3>
+                <div class="matrix-container">
+                    <input type="number" id="scalar-value" value="2" step="any">
+                </div>
+            </div>
+
+            <div id="system-input" class="hidden">
+                <h3 data-i18n="system_equations">System of Equations</h3>
+                <div class="matrix-size">
+                    <div>
+                        <label for="equations" data-i18n="equations">Equations:</label>
+                        <input type="number" id="equations" min="1" max="4" value="2">
+                    </div>
+                    <div>
+                        <label for="variables" data-i18n="variables">Variables:</label>
+                        <input type="number" id="variables" min="1" max="4" value="2">
+                    </div>
+                </div>
+                <div class="matrix-container">
+                    <div id="system-matrix" class="matrix"></div>
+                </div>
+            </div>
+
+            <div class="buttons">
+                <button id="calculate-btn" class="hidden" onclick="calculate()" data-i18n="calculate">Calculate</button>
+                <button id="reset-btn" onclick="resetAll()" data-i18n="reset">Reset</button>
+            </div>
+        </div>
+
+        <div id="result" class="result hidden">
+            <h2 data-i18n="result">Result</h2>
+            <div id="result-content"></div>
+        </div>
+    </div>
+    <footer id="signature">Maha Abu Abd Allah</footer>
+    <script src="main.js"></script>
+</body>
+</html>
